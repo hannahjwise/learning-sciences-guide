@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Sciences: A Field Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1714;
+    --paper: #f5f0e8;
+    --paper-dark: #ede7d7;
+    --accent-w: #c1440e;
+    --accent-p: #1e6b4a;
+    --accent-m: #1a3a6b;
+    --gold: #b8963e;
+    --rule: #c8bfaa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Subtle paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 60px 32px 100px;
+  }
+
+  /* ── Header ── */
+  header {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 32px 0 28px;
+    margin-bottom: 56px;
+    text-align: center;
+  }
+
+  .overline {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: #6b6457;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Intro ── */
+  .intro {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: #4a4540;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+    margin-bottom: 56px;
+    line-height: 1.8;
+  }
+
+  /* ── Section divider ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 56px 0 40px;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--rule); }
+  .divider-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  /* ── Thinker cards ── */
+  .thinker {
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    margin-bottom: 48px;
+    overflow: hidden;
+    box-shadow: 2px 4px 20px rgba(26,23,20,0.06);
+    transition: box-shadow 0.2s;
+  }
+  .thinker:hover { box-shadow: 4px 8px 32px rgba(26,23,20,0.1); }
+
+  .thinker-header {
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--paper-dark);
+  }
+
+  .thinker--wenger .thinker-header { border-top: 4px solid var(--accent-w); }
+  .thinker--papert .thinker-header { border-top: 4px solid var(--accent-p); }
+  .thinker--mayer  .thinker-header { border-top: 4px solid var(--accent-m); }
+
+  .thinker-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .thinker--wenger .thinker-meta { color: var(--accent-w); }
+  .thinker--papert .thinker-meta { color: var(--accent-p); }
+  .thinker--mayer  .thinker-meta { color: var(--accent-m); }
+
+  .thinker-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .thinker-tagline {
+    font-size: 13px;
+    color: #7a7268;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .thinker-body {
+    padding: 28px 32px;
+  }
+
+  /* ── Core idea callout ── */
+  .core-idea {
+    background: var(--paper);
+    border-radius: 2px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.0rem;
+    line-height: 1.7;
+    color: #3a3530;
+  }
+
+  h3 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 24px 0 10px;
+  }
+
+  p { font-size: 15px; line-height: 1.75; color: #2e2b27; margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── Concept pills ── */
+  .concepts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .concept {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+  .thinker--wenger .concept { border-color: var(--accent-w); color: var(--accent-w); }
+  .thinker--papert .concept { border-color: var(--accent-p); color: var(--accent-p); }
+  .thinker--mayer  .concept { border-color: var(--accent-m); color: var(--accent-m); }
+
+  /* ── Principles grid (horizontal) ── */
+  .principles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .principles li {
+    background: var(--paper);
+    border-radius: 2px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #2e2b27;
+  }
+  .principles li strong {
+    display: block;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    margin-bottom: 5px;
+  }
+  .thinker--wenger .principles li strong { color: var(--accent-w); }
+  .thinker--papert .principles li strong { color: var(--accent-p); }
+  .thinker--mayer  .principles li strong { color: var(--accent-m); }
+
+  /* ── Connections section ── */
+  .connections {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px;
+    border-radius: 2px;
+    margin-top: 56px;
+  }
+  .connections .overline { color: var(--gold); margin-bottom: 16px; }
+  .connections h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .connections p { color: #c8bfaa; font-size: 15px; margin-bottom: 14px; }
+  .connections p:last-child { margin-bottom: 0; }
+
+  .connection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 28px;
+  }
+  .connection-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 18px;
+    border-radius: 2px;
+  }
+  .connection-card .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .connection-card p { font-size: 13px; line-height: 1.65; color: #c8bfaa; margin: 0; }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: #a09888;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 40px 20px 80px; }
+    .thinker-header, .thinker-body { padding: 20px; }
+    .connections { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="overline">A Field Guide to the Learning Sciences</div>
+    <h1>How We Learn</h1>
+    <p class="subtitle">Wenger · Papert · Mayer — Three Frameworks for Understanding Learning</p>
+  </header>
+
+  <p class="intro">
+    The learning sciences draw on psychology, education, cognitive science, and sociology to understand how people acquire knowledge and skill. Three thinkers stand out for their lasting influence: Etienne Wenger's social theory of learning, Seymour Papert's radical constructionism, and Richard Mayer's cognitive theory of multimedia learning. Together, they cover the social, constructive, and cognitive dimensions of how learning actually happens.
+  </p>
+
+  <!-- ── WENGER ── -->
+  <div class="thinker thinker--wenger">
+    <div class="thinker-header">
+      <div class="thinker-meta">Social Learning Theory</div>
+      <div class="thinker-name">Etienne Wenger</div>
+      <div class="thinker-tagline">Learning as belonging — we learn by becoming part of communities</div>
+    </div>
+    <div class="thinker-body">
+      <div class="core-idea">
+        "We are social beings. Far from being trivially true, this fact is a central aspect of learning." — Wenger
+      </div>
+
+      <h3>The Big Idea</h3>
+      <p>Wenger argued that learning is fundamentally a social process, not just something that happens inside individual minds. His most influential concept is the <strong>Community of Practice (CoP)</strong> — a group of people who share a concern or passion for something and deepen their knowledge through regular interaction.</p>
+      <p>Think of junior doctors learning from senior ones on hospital wards, or a group of teachers sharing classroom strategies. The learning isn't just in textbooks — it's embedded in the practice, the relationships, and the shared language of the group.</p>
+
+      <h3>Key Concepts</h3>
+      <ul class="principles">
+        <li><strong>Community of Practice:</strong> Groups defined by shared domain, community (relationships), and practice (what they actually do)</li>
+        <li><strong>Legitimate Peripheral Participation:</strong> Newcomers learn by starting at the edges of a community and gradually moving toward full membership</li>
+        <li><strong>Identity:</strong> Learning transforms who we are, not just what we know — becoming a nurse is different from knowing nursing facts</li>
+        <li><strong>Meaning:</strong> We learn best when activity feels meaningful within a shared context</li>
+        <li><strong>Practice:</strong> Competence is held collectively — the community "knows" more than any individual in it</li>
+      </ul>
+
+      <h3>Why It Matters</h3>
+      <p>Wenger's work shifted attention from curriculum and instruction toward culture and community. It explains why mentoring works, why internships teach what classrooms can't, and why new employees often learn more in hallway conversations than formal training.</p>
+
+      <div class="concepts">
+        <span class="concept">Communities of Practice</span>
+        <span class="concept">Social Learning</span>
+        <span class="concept">Legitimate Peripheral Participation</span>
+        <span class="concept">Identity</span>
+        <span class="concept">Situated Learning</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAPERT ── -->
+  <div class="thinker thinker--papert">
+    <div class="thinker-header">
+      <div class="thinker-meta">Constructionism</div>
+      <div class="thinker-name">Seymour Papert</div>
+      <div class="thinker-tagline">Learning by making — the best way to understand something is to build it</div>
+    </div>
+    <div class="thinker-body">
+      <div class="core-idea">
+        "The role of the teacher is to create the conditions for invention rather than provide ready-made knowledge." — Papert
+      </div>
+
+      <h3>The Big Idea</h3>
+      <p>Papert was a mathematician and computer scientist who worked with Jean Piaget, then extended Piaget's theory of <em>constructivism</em> (we build mental models of the world) into <strong>constructionism</strong>: we learn best when we build something shareable — a sandcastle, a poem, a computer program, a robot.</p>
+      <p>He pioneered educational computing at MIT and created Logo, the programming language designed for children. His insight was radical: give children powerful tools and let them make things, and deep learning follows naturally.</p>
+
+      <h3>Key Concepts</h3>
+      <ul class="principles">
+        <li><strong>Constructionism:</strong> Learning happens especially well when the learner is building an artifact that others can see, discuss, and respond to</li>
+        <li><strong>Powerful Ideas:</strong> Some concepts (like variables, loops, or symmetry) are worth deeply understanding because they unlock huge amounts of thinking</li>
+        <li><strong>Hard Fun:</strong> Meaningful challenges that are genuinely difficult can be more motivating than easy tasks — learning should feel like play, not drill</li>
+        <li><strong>Objects to Think With:</strong> Physical and digital objects (like turtle graphics) help learners build intuitions about abstract ideas</li>
+        <li><strong>Low Floor, Wide Walls, High Ceiling:</strong> Good learning tools should be easy to start, have many directions to explore, and allow deep mastery</li>
+      </ul>
+
+      <h3>Why It Matters</h3>
+      <p>Papert's ideas underpin much of modern educational technology — from Scratch (the block-based coding platform used by millions of children) to maker spaces and project-based learning. His work asks educators to shift from "delivering content" to "creating environments for discovery."</p>
+
+      <div class="concepts">
+        <span class="concept">Constructionism</span>
+        <span class="concept">Making & Tinkering</span>
+        <span class="concept">Hard Fun</span>
+        <span class="concept">Project-Based Learning</span>
+        <span class="concept">Educational Technology</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MAYER ── -->
+  <div class="thinker thinker--mayer">
+    <div class="thinker-header">
+      <div class="thinker-meta">Cognitive Theory of Multimedia Learning</div>
+      <div class="thinker-name">Richard Mayer</div>
+      <div class="thinker-tagline">Learning is limited by how the mind processes information — design for the brain</div>
+    </div>
+    <div class="thinker-body">
+      <div class="core-idea">
+        "Multimedia learning occurs when people build mental representations from words and pictures." — Mayer
+      </div>
+
+      <h3>The Big Idea</h3>
+      <p>Mayer's work is rooted in cognitive psychology. His <strong>Cognitive Theory of Multimedia Learning (CTML)</strong> starts from three assumptions: we have separate channels for processing visual/pictorial and auditory/verbal information; each channel has limited capacity; and active learning involves selecting, organizing, and integrating information.</p>
+      <p>From this, Mayer and his colleagues ran hundreds of experiments to identify exactly which design choices help or hinder learning from instructional materials like videos, slides, and textbooks.</p>
+
+      <h3>Key Principles (from the research)</h3>
+      <ul class="principles">
+        <li><strong>Multimedia Principle:</strong> People learn better from words and pictures together than from words alone</li>
+        <li><strong>Contiguity Principle:</strong> Place related text and images near each other — don't make learners search across the page</li>
+        <li><strong>Coherence Principle:</strong> Remove interesting but irrelevant material — it competes for limited cognitive resources</li>
+        <li><strong>Signaling Principle:</strong> Cues that highlight structure (headings, arrows, bold) help learners organise information</li>
+        <li><strong>Redundancy Principle:</strong> Narration + visuals often works better than narration + visuals + on-screen text simultaneously</li>
+        <li><strong>Segmenting Principle:</strong> Break lessons into learner-paced segments rather than one long continuous presentation</li>
+        <li><strong>Modality Principle:</strong> Spoken words + pictures often outperform written words + pictures (frees up visual channel)</li>
+      </ul>
+
+      <h3>Why It Matters</h3>
+      <p>Mayer's principles are highly practical. They directly inform how to design slides, instructional videos, e-learning courses, and textbooks. They're grounded in hundreds of controlled experiments, which makes them unusually evidence-based by educational standards.</p>
+
+      <div class="concepts">
+        <span class="concept">Cognitive Load</span>
+        <span class="concept">Multimedia Learning</span>
+        <span class="concept">Dual Coding</span>
+        <span class="concept">Instructional Design</span>
+        <span class="concept">Working Memory</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Connections ── -->
+  <div class="connections">
+    <div class="overline">Putting It Together</div>
+    <h2>How These Three Frameworks Connect</h2>
+    <p>Each thinker zooms in on a different dimension of learning — and together they give you a more complete picture than any one alone.</p>
+
+    <div class="connection-grid">
+      <div class="connection-card">
+        <div class="label">Wenger asks</div>
+        <p>Who are you learning with? What community are you joining? Learning is social and relational.</p>
+      </div>
+      <div class="connection-card">
+        <div class="label">Papert asks</div>
+        <p>What are you making? What tools do you have? Learning is constructive and experiential.</p>
+      </div>
+      <div class="connection-card">
+        <div class="label">Mayer asks</div>
+        <p>How is information presented? Does the design respect cognitive limits? Learning is cognitively constrained.</p>
+      </div>
+    </div>
+
+    <p style="margin-top: 28px;">A good learning experience attends to all three: it embeds learners in meaningful communities (Wenger), invites them to make and explore (Papert), and presents information in cognitively humane ways (Mayer). When one dimension is neglected — isolated study with poorly designed materials, for instance — learning suffers.</p>
+  </div>
+
+  <footer>
+    A starting point for deeper exploration · Ask for sources, deeper dives, or practical applications
+  </footer>
+
+</div>
+</body>
+</html>
